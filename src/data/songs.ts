@@ -1871,6 +1871,261 @@ Thrissuur pooram kaanaan...`,
 നിഴലായി കൂടെ നടക്കുവതാരോ?`,
   },
   {
+    slug: 'maanikya-chirakulla',
+    title: 'Maanikya Chirakulla',
+    language: 'Malayalam',
+    lyrics: `മാണിക്ക്യ ചിറകുള്ള മാറത്ത് കുറിയുള്ള
+വായാടി പക്ഷിക്കൂട്ടം വന്നുപോയി
+കാടോന്നു കാണാനായി കൂടൊന്നു കൂട്ടാനായി
+ആകാശപ്പുഴയിലെ കുതിച്ചുപോയി
+എഹേയ് കണ്ടു മലനിരാ
+ഓഹോയ് കണ്ടു താഴ്‌വര
+മാമരം കണ്ടേ ചോല കണ്ടേ
+ഇലകൾ കണ്ടേ കായ്കളും
+ഹോയ് തന്തിനാ താനേ താനാനേ
+തന്തിനാ താനിന്നാനി നാനാനേ
+
+കണ്ടു വാകപ്പൂവിൻ കുട
+കണ്ടു മണിയിലഞ്ഞിത്തറകളും
+മാനോടുന്നുണ്ടേ തേൻകൂടുമുണ്ടേ
+കിളികൾ പലതുണ്ടേ..
+കാടേറാൻ വാ കൂടേറാൻ വാ
+കണ്ടതുമല്ല കേട്ടതല്ല
+കാണാകാഹല കാഴ്ച്ചകൾ
+ഹോയ് തന്തിനാ താനേ താനാനേ
+തന്തിനാ താനിന്നാനി നാനാനേ
+
+കണ്ടു വീശും കാറ്റിൻ വീറും
+കണ്ടേ ഇരുളുലാത്തും വഴികളും
+കോടമഞ്ഞുണ്ടേ കൂമനുമുണ്ടേ തുടലിമുള്ളൂണ്ടേ
+കാടേറാൻ വാ കൂടേറാൻ വാ
+കണ്ടതുമല്ല കേട്ടതല്ല
+കാണാകാഹല ഭംഗികൾ
+ഹോയ് തന്തിനാ താനേ താനാനേ
+തന്തിനാ താനിന്നാനി നാനാനേ
+
+മാണിക്ക്യ ചിറകുള്ള മാറത്ത് കുറിയുള്ള
+വായാടി പക്ഷിക്കൂട്ടം വന്നുപോയി
+കാടോന്നു കാണാനായി കൂടൊന്നു കൂട്ടാനായി
+ആകാശപ്പുഴയിലെ കുതിച്ചുപോയി
+എഹേയ് കണ്ടു മലനിരാ
+ഓഹോയ് കണ്ടു താഴ്‌വര
+മാമരം കണ്ടേ ചോല കണ്ടേ
+ഇലകൾ കണ്ടേ കായ്കളും
+ഹോയ് തന്തിനാ താനേ താനാനേ
+തന്തിനാ താനിന്നാനി നാനാനേ`,
+  },
+  {
+    slug: 'mizhiyariyaathe',
+    title: 'Mizhiyariyaathe',
+    language: 'Malayalam',
+    lyrics: `Mizhiyariyaathe Vannu Ne..
+Mizhiyoonjaalil.....
+Kanavariyaathe Etho..
+Kinaavu Pole.....
+Manamariyaathe Paariyen
+Mana Saraso..Ram....
+Pranaya Nilaakili Nee...
+
+Shahaana Paadi...
+Ithuvare Vannunarnniaaathoru
+Puthu Raagam...
+Evide Marannu Njaanee..
+Priyaanuraagam..
+
+Mizhiyariyaathe Vannu Ne..
+Mizhiyoonjaalil.....
+Kanavariyaathe Etho..
+Kinaavu Pole.....
+
+
+Kan Chimmiyo.....
+Nin Jaalakam...
+Etho..Nizhal
+Thumbikal Thulliyo...
+Kaathorkkayaay..
+En Raavukal...
+Kataay Varum...
+Ninte Kaal Thaalavum...
+Thankathinkal Thereri...
+Varnapoovin Then Thedi...
+Peelithumbil Kaimaarum
+Mohangale....
+Ennum Ninne Kankonil
+Minnum Ponnay Kaatholaam..
+Onnum Mindaathenthe Nee..
+Nilpoo Munnil...
+
+
+Mizhiyariyaathe Vannu Ne..
+Mizhiyoonjaalil.....
+Kanavariyaathe Etho..
+
+Kinaavu Pole.....
+
+
+Thoomanjinum..Kulirekuvaan..
+Devaamrutham Nalkiyo...Thennale...
+Poontheninum Madhuram Tharum..
+Anubhoothikal Konduvaa Shalabhame...
+Innennullil Chanchaadum
+Kanaa Swapna Poopaadam..
+Koyyanethum Kinnara
+Pon Praakkale....
+Oro Theeram Thedaathe...
+Olachillil Neenthaathe...
+Eeran Chundil Moolathoreenam Tharoo..
+
+
+Mizhiyariyaathe Vannu Ne..
+Mizhiyoonjaalil.....
+Kanavariyaathe Etho..
+Kinaavu Pole.....
+Manamariyaathe Paariyen
+Mana Saraso..Ram....
+Pranaya Nilaakili Nee...
+Shahaana Paadi...
+Ithuvare Vannunarnniaaathoru
+Puthu Raagam...
+Evide Marannu Njaanee..
+Priyaanuraagam..
+
+Mizhiyariyaathe Vannu Ne..
+Mizhiyoonjaalil.....
+Kanavariyaathe Etho..
+Kinaavu Pole.....`,
+  },
+  {
+    slug: 'aayiram-kannumaay',
+    title: 'Aayiram Kannumaay',
+    language: 'Malayalam',
+    lyrics: `ആയിരം കണ്ണുമായ്
+കാത്തിരുന്നൂ നിന്നെ ഞാൻ
+എന്നിൽ നിന്നും പറന്നകന്നൊരു
+പൈങ്കിളീ മലർ തേൻ‌കിളീ
+പൈങ്കിളീ മലർ തേൻ‌കിളീ...
+
+തെന്നലുമ്മകളേകിയോ
+കുഞ്ഞു തുമ്പി തം‌മ്പുരു മീട്ടിയോ
+ഉള്ളിലേ മാമയിൽ നീല പീലികൾ വീശിയോ
+എൻ‌റെ ഓർമയിൽ പൂത്തുനിന്നൊരു
+മഞ്ഞ മന്ദാരമേ...
+എന്നിൽ നിന്നും പറന്നുപോയൊരു
+ജീവചൈതന്യമേ...
+
+ആയിരം കണ്ണുമായ്
+കാത്തിരുന്നൂ നിന്നെ ഞാൻ
+എന്നിൽ നിന്നും പറന്നകന്നൊരു
+പൈങ്കിളീ മലർ തേൻ‌കിളീ
+പൈങ്കിളീ മലർ തേൻ‌കിളീ...`,
+  },
+  {
+    slug: 'picha-vecha-naal',
+    title: 'Picha Vecha Naal',
+    language: 'Malayalam',
+    lyrics: `പിച്ച വെച്ച നാൾ മുതൽക്കു നീ
+എന്റെ സ്വന്തമെന്റെ സ്വന്തമായ്
+ആശ കൊണ്ടു കൂടു കൂട്ടി നാം
+ഇഷ്ടം കൂടി എന്നും എന്നും (പിച്ച വെച്ച...)
+
+വീടൊരുങ്ങീ നാടൊരുങ്ങീ
+കല്പാത്തി തേരൊരുങ്ങി
+പൊങ്കലുമായ് വന്നു പൗർണ്ണമി (2)
+കയ്യിൽ കുപ്പിവളയുടെ മേളം
+കാലിൽ പാദസരത്തിന്റെ താളം
+അഴകായ് നീ തുളുമ്പുന്നു
+അരികിൽ ഹൃദയം കുളിരുന്നു (പിച്ച വെച്ച...)
+
+ന ന നാ .. ന ന നആ ... ന ന ന ...
+ധി രേ നാ , ധി രേ നാ
+നീ ധ പ മ , രേ മ രേ പാ , നീ ധ സ നീ ധ മ പാ
+
+കോലമിട്ടു പൊൻ പുലരി
+കോടമഞ്ഞിൻ താഴ്വരയിൽ
+മഞ്ഞലയിൽ മാഞ്ഞു പോയി നാം (2)
+ചുണ്ടിൽ ചോരുന്നു ചെന്തമിഴ് ചിന്ത്
+മാറിൽ ചേരുന്നു മുത്തമിഴ് ചന്തം
+മൃദുമൗനം മയങ്ങുന്നു
+അമൃതും തേനും കലരുന്നു (പിച്ച വെച്ച...)`,
+  },
+  {
+    slug: 'ilam-manjin',
+    title: 'Ilam Manjin',
+    language: 'Malayalam',
+    lyrics: `ഇളം മഞ്ഞിൻ കുളിരുമായൊരു കുയിൽ...
+ഇടം നെഞ്ചിൽ കൂടു കൂട്ടുന്ന സുഖം..
+ഹൃദയമുരളിയിൽ പുളക മേള തൻ രാഗം..
+ഭാവം താളം...രാഗം..ഭാവം താളം...
+ഇളം മഞ്ഞിൻ കുളിരുമായൊരു കുയിൽ...
+ഇടം നെഞ്ചിൽ കൂടു കൂട്ടുന്ന സുഖം..
+ഹൃദയമുരളിയിൽ പുളക മേള തൻ രാഗം..
+ഭാവം താളം...രാഗം..ഭാവം താളം...
+
+ചിറകിടുന്ന കിനാക്കളിൽ
+ഇതൾ വിരിഞ്ഞ സുമങ്ങളിൽ (2)
+നിറമണിഞ്ഞ മനോജ്ഞമാം
+കവിത നെയ്‌ത വികാരമായ്...
+നീയെന്റെ ജീവനിൽ ഉണരൂ ദേവാ...[ഇളം മഞ്ഞിൻ..]
+
+ചമയമാർന്ന മനസ്സിലെ
+ചാരുശ്രീകോവിൽ നടകളിൽ (2)
+തൊഴുതുണർന്ന പ്രഭാതമായ്.
+ഒഴുകിവന്ന മനോഹരി...
+നീയെന്റെ പ്രാണനിൽ നിറയൂ ദേവീ ... [ഇളം മഞ്ഞിൻ..]`,
+  },
+  {
+    slug: 'manassin-madiyile',
+    title: 'Manassin Madiyile',
+    language: 'Malayalam',
+    lyrics: `സ സ
+രി രി
+ഗ ഗ
+മ മ
+പ ധ പ ധ പാ
+പ ധ പ ധ പാ
+സ രി ഗ മ പ ധ നി സ
+സ രി ഗ മ പ ധ നി സ
+സ നി ധ പ മ ഗ രി സ
+സ നി ധ പ മ ഗ രി സ
+പാ പ പാ പ
+മനസ്സിൻ മടിയിലെ മാന്തളിരിൽ
+മനസ്സിൻ മടിയിലെ മാന്തളിരിൽ
+മയങ്ങൂ മണിക്കുരുന്നേ
+മയങ്ങൂ മണിക്കുരുന്നേ
+കനവായ് മിഴികളെ തഴുകാം ഞാൻ
+ഉറങ്ങൂ നീയുറങ്ങൂ
+മനസ്സിൻ മടിയിലെ മാന്തളിരിൽ
+മയങ്ങൂ മണിക്കുരുന്നേ
+കനവായ് മിഴികളെ തഴുകാം ഞാൻ
+ഉറങ്ങൂ നീയുറങ്ങൂ
+പകലൊളി മായുമ്പോൾ (ലലാലാ)
+കുളിരല മൂടുമ്പോൾ (ലലാലാ)
+ഇരുളു വീഴും വഴിയിൽ
+നീ തനിയേ പോകുമ്പോൾ
+വിങ്ങുമീ രാത്രി തൻ
+നൊമ്പരം മാറ്റുവാൻ
+അങ്ങകലെ നിന്നു മിന്നും
+നീ പുണർന്നൊരീ താരകം
+മനസ്സിൻ മടിയിലെ മാന്തളിരിൽ
+മയങ്ങൂ മണിക്കുരുന്നേ
+കനവായ് മിഴികളെ തഴുകാം ഞാൻ
+ഉറങ്ങൂ നീയുറങ്ങൂ
+നിനക്കൊരു താരാട്ട് (എന്നാളും)
+ഇവളൊരു പൂന്തൊട്ടിൽ (എന്നെന്നും)
+ഇടയിലെൻ്റെ മിഴിയാകെ ഈറനൂറുന്നു
+ഏതുമേ താങ്ങുമീ ഭൂമി ഞാനില്ലയോ
+നിൻ കനവിൻ കൂടെ വാഴും
+ദേവ സംഗീതമാണു ഞാൻ
+മനസ്സിൻ മടിയിലെ മാന്തളിരിൽ
+മയങ്ങൂ മണിക്കുരുന്നേ
+കനവായ് മിഴികളെ തഴുകാം ഞാൻ
+ഉറങ്ങൂ നീയുറങ്ങൂ
+ലലാലാ ലലലല ലാലലലാ
+ലലാലാ ലലലല ലാലലലാ
+ലലാലാ ലലലല ലാലലലാ
+ലലാലാ ലലലല ലാലലലാ`,
+  },
+  {
     slug: 'nenjukkul-peidhidum',
     title: 'Nenjukkul Peidhidum',
     language: 'Tamil',
@@ -2696,13 +2951,249 @@ Namma ulagam oonu indru naam uruvaakanum..
 Ohhh ohhh ohhh…`,
   },
   {
-    slug: 'safar',
-    title: 'Safar',
-    language: 'Hindi',
-    lyrics: `चल पड़ा हूँ मैं एक नए सफ़र पे
-ख़्वाबों की राहों में, उम्मीदों के घर पे
-हवा कुछ कहती है, धूप मुस्काती है
-हर मोड़ पे ज़िंदगी नया गीत गाती है`,
+    slug: 'oru-maalai',
+    title: 'Oru Maalai',
+    language: 'Tamil',
+    lyrics: `Oru Maalai Elaveyil Naeram
+Azhagana Ilai Uthir Kaalam..
+Oru Maalai Elaveyil Naeram
+Azhagana Ilai Uthir Kaalam..
+Satru Tholaivilae Avalmugam Parthaen..
+Angae Tholainthavan Naanae..
+Satru Tholaivilae Avalmugam Parthaen..
+Angae Tholainthavan Naanae..
+Aval Allivitta Poigal,
+Nadu Naduvae Konjam Meigal
+Ithazhoram Sirippodu
+Kaetukondae Nindraen..
+Aval Nindru Paesum Oru Tharunam,
+En Vazhvil Sakarai Nimidam
+Eerkum Visaiyai Avalidam
+Kandene.. Kandene.. Kandene..
+Oru Maalai Elaveyil Naeram..
+Azhagana Elai Uthir Kaalam..
+Satru Tholaivilae Avalmugam
+Parthaen Angae Tholainthavan Naanae
+Satru Tholaivilae Avalmugam
+Parthaen Angae Tholainthavan Naanae
+
+
+Paarthu Pazhakiya Naanku Thinangkalil,
+Nadai Udai Bhaavanai Maatri Vittal..
+Saalai Munaikalil Thuritha Unavukal
+Vaangi Unnum Vaadikkai Kaaddi Viddal
+Koocham Konda Thendralaa..
+Ival Aayul Neenda Minnalaa..
+Unakaetra Aanaga Ennai Matri Kondaenae..
+Oru Maalai Elaveyil Naeram..
+Azhagana Elai Uthir Kaalam..
+Satru Tholaivilae Avalmugam
+Parthaen Angae Tholainthavan Naanae
+Satru Tholaivilae Avalmugam
+Parthaen Angae Tholainthavan Naanae
+
+Pesum Azhakinai Kaettu Rasithidda..
+Pagal Naeram Mothamaai Kazhithaenae..
+Thoongum Azhaginai Paarthu Rasithida..
+Iravellam Kanvizhiththu Kidapene..
+Paniyil Sendraal Un Mugam..
+En Maele Neerai Irankum..
+Oh Thalai Saaiththu Parthaalae
+Thadumari Ponaenae.
+
+Lala Laala..
+
+Satru Tholaivilae Avalmugam
+Parthaen Angae Tholainthavan Naanae
+Satru Tholaivilae Avalmugam
+Parthaen Angae Tholainthavan Naanae
+
+
+Aval Allivitta Poigal,
+Nadu Naduvae Konjam Meigal
+Ithazhoram Sirippodu
+Kaetukondae Nindraen..
+Aval Nidru Paesum Oru Tharunam,
+En Vazhvil Sakarai Nimidam
+Eerkum Visaiyai Avalidam
+
+Kandene.. Kandene.. Kandene..`,
+  },
+  {
+    slug: 'thangamey',
+    title: 'Thangamey',
+    language: 'Tamil',
+    lyrics: `Thangamey Onnathaan Thedi Vandhen Naane!
+Vairame Orunaal Onna Thookuvene!
+
+
+Rasaathiya Rathiri Pathen
+Rowdy Paiya Romantic Aanen
+Ragasiyama Route Ah Pottu
+Kadathanum Kadathanum Kadathanum Onna..
+
+Vaai Moodiye Vaaya Pozhanthen
+Verum Kaalula Vinveli Ponen
+Verapa Irunthaalum Valinjen
+Niruthanum Niruthanum Niruthanum Enna
+
+Black And White Kannu
+Unna Paatha Colour Ah Maaruthe
+Thuru Pudicha Kaadhal Narambellam
+Suru Surupaaga Seeruthe
+Ava Face’u Adadadadada
+Ava Shape’u Apapapapapa
+Mothathula Aiyayoyoyoyo
+Izhukuthu Izhukuthu Izhukuthu Enna
+
+
+Thangame Onnathaan Thedi Vandhen Naane!
+Vairame Orunaal Onna Thookuvene!
+
+
+BREAK
+
+
+Hey Nee Enna Paakura Maari
+Naan Unna Paakalaye
+Naan Pesum Kaadhal Vasanam
+Unaku Thaan Kekalaye
+Adiye En Kanavula Senju Vacha Selaiye
+Kodiye En Kannukulla Pothivaipen Unaye
+Oru Billa Pola Naanum Aanalum
+Unna Nalla Paathupene Ennalum
+Adi Ezhezhu Jenmam Aanalum
+Nee Illama Naa Illadi..
+
+Thangamey Onnathaan Thedi Vandhen Naane!
+Vairame Orunaal Onna Thookuvene!
+
+
+Rasaathiya Rathiri Pathen
+Rowdy Paiya Romantic Aanen
+Ragasiyama Route Ah Pottu
+Kadathanum Kadathanum Kadathanum Onna..
+
+Vaai Moodiye Vaaya Pozhanthen
+Verum Kaalula Vinveli Ponen
+Verapa Irunthaalum Valinjen
+Niruthanum Niruthanum Niruthanum Enna
+
+Black And White Kannu
+Unna Paatha Colour Ah Maaruthe
+Thuru Pudicha Kaadhal Narambellam
+Suru Surupaaga Seeruthe
+Ava Face’u Adadadadada
+Ava Shape’u Apapapapapa
+Mothathula Aiyayoyoyoyo
+Izhukuthu Izhukuthu Izhukuthu Enna`,
+  },
+  {
+    slug: 'unnai-kaanathu-naan',
+    title: 'Unnai Kaanathu Naan',
+    language: 'Tamil',
+    lyrics: `Dhaga Dhaga Dhaga
+Dhina Dhina Dhina
+Naga Naga Naga
+Thikita Dhaana Dhaana Dhaana
+Thikkita Thikkita Thakinna Dhaana
+Thaakudu Dhaana
+Thikkitu Thakkata Dhi Dhi Dhi
+Dhaanu Dhaanu Gen tha na na
+Dhaanu Dhaanu Gen tha na na
+Athinavaneetha Abhinayaraja
+GokulaBaala Kotiprakasha
+ViragaNaraga Shree Rakshakka Maala
+Ethanaimurai Naan Engi Saavaen
+Ithavanai Ennai Aatkolvaya?
+Soodiya vaadalai Soodiya Vaakala
+Vaadiya Sinthaikku Rombatha
+Bhoothagiyaaga Panithiduvaaya?
+Paavai Viragam Parugiduvaaya?
+
+Aayardham Aaaya Nee va
+Aaya Maaya
+Aayardham Aaaya Nee va
+Aaya Maaya
+Aayardham Aaaya Nee va
+Aaya Maaya Va…
+(music)
+
+Unnai Kaanathu Naan Indru Naan Illayae
+Vithai Illamal Vaer Illayae
+Unnai Kaanathu Naan Indru Naan Illayae
+Vithai Illamal Vaer Illayae
+Maaya Thirudan Kanna Kanna
+Kaama Kalaignyan Kanna Kanna
+Maaya Thirudan Kanna Kanna
+Kaama Kalaignyan Kanna Kanna
+krishnaaa...
+Unnai Kaanathu Naan Indru Naan Illayae
+Vithai Illamal Vaer Illayae
+
+Nitham Kaangindra Vaan kooda Nijamalla
+Itham Saerkkum Kana Kooda Sugamalla
+Nee Illaamal Naan Illayae
+Unnai Kaanamal…Unnai Kaanamal…
+Unnai Kaanamal…Unnai Kaanamal…
+Ga ma dha ni sa
+Ni dha pa ma
+Ga ma ri ga ri gasa
+Unnai Kaanamal Pen Nenju Thadumaruthae
+Vithai Illamal Vaer Illayae
+Nalina Moga Shaamala Ranga
+Nadana Bhaava Sruthilaya Linga
+Thakkidadheem Dheem Dheem Dhinna
+Sarivara Thoongathu Vaadum
+Anudhinam Unakaaga Aengum Raadha Than
+Unakena Raadha Thaan
+Unakkoru Raadha Than
+(swaram)
+Avvaru Nokkinal Evvaru Naanuvaen
+Kannadi Mun Nindru Paarthukondaen
+Ondraga Cheithida Oru Nooru Naadagam
+Othigaigal Seithu Ethir Paarthirunthaen
+
+Ethirpaaramalaey... Avan
+Ethirpaaramalaeyy.. Avan
+oah..Pinirunthu Vanthu Enai
+Pambaramai Suzhatruvittu
+Ulagunda Peruvayil Enthan
+Vaayodu Vai Pathiththaan
+Ingu Bhoologam Endroru Porul Ullathai
+Intha Poongothai Maranthaaladi
+
+(music)
+Udal Anintha Aadaipol
+Enai Aninthu Kolvaaya
+Ini Nee Ini Nee Kanna
+Thoongatha En Kannin
+Thuyil Uritha Kannanthan
+Ini Nee Ini Nee
+
+Idhu Naeramalae…Naan
+Unnai Paaramalae…Naan
+Indha Muzhujenmam PoiIrunthaal
+Endru Athai Enni Veen Aekkam Engamalae
+Unnai Moochchakki Vaazhvaenada
+
+Thakka Thakka Dhim
+Thakka Thakka Dhim
+Thakka Thakka Dhim
+Thaka Thaka Dhim
+Thakka Dhim Thakka Dhim
+Thonngu Thongu Thakkita Thonngu
+Thaka Tharika Thongu Tharikita
+Thaka Tharika Thaka Tharika
+Thaka Tharika Thaka Tharika
+Maaya Thirudan Kanna Kanna
+Kaama Kalaignyan Kanna Kanna
+Maaya Thirudan Kanna Kanna
+Kaama Kalaignyan Kanna Kanna
+Maaya Thirudan Kaama Kalaignyan
+Kanna Kanna Kanna Kanna
+Maaya Thirudan Kanna Kanna
+Kaama Kalaignyan Kanna Kanna`,
   },
   {
     slug: 're-kabira',
