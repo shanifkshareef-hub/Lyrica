@@ -1,6 +1,6 @@
 import SongBrowser, { type BrowserGroup } from '../components/SongBrowser';
 import { groupByLanguage, languageId, songs } from '../data/songs';
-import { normalize } from '../lib/search';
+import { searchIndex } from '../lib/search';
 
 export default function Home() {
   // Only what the song list needs is sent to the browser: the lyrics go in as
@@ -11,7 +11,8 @@ export default function Home() {
     songs: group.songs.map((song) => ({
       slug: song.slug,
       title: song.title,
-      search: normalize(`${song.title}\n${song.lyrics}`),
+      language: song.language,
+      search: searchIndex(song.title, song.lyrics),
     })),
   }));
 

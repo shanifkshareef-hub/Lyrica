@@ -5,8 +5,15 @@ A small website for song lyrics, grouped by language (Hindi, Malayalam, Tamil). 
 ## Features
 
 - **Songs grouped by language**, sorted A–Z within each group, with chips to jump to a language.
-- **Search** by title or by any words in the lyrics. The search is kept in the address (`/?q=…`), so pressing Back from a song brings it back.
+- **Search** by title or by any words in the lyrics. For lyrics typed in English letters, small spelling differences don't matter: "kattu", "kaattu" and "kaatu" find the same songs. The search is kept in the address (`/?q=…`), so pressing Back from a song brings it back.
+- **Favourites:** tap the ★ on a song card or lyrics page. Favourites appear at the top of the home page.
+- **Recently viewed:** the last 6 songs you opened, on the home page.
+- **Auto-scroll:** the bar under the lyrics scrolls them for you, at 10 speeds. It stops at the end of the song.
+- **Keep the screen on** while reading lyrics (the ☀ button in the same bar), on browsers that support it.
+- **Setlists:** songs in order for an event, under **Setlists** in the header. Create one, add songs (from the setlist page, or with the list button next to ★ on any lyrics page), reorder them, then press **Start**. Each song shows "Song 3 of 8 · Next: …"; swipe left/right, use the ‹ › buttons, or press ←/→ (page-turner pedals work too) to move between songs.
+- **Sharing a setlist:** **Copy link** or **Share…** gives a link like `/setlist?name=Onam%202026&songs=lailakame,ore-nila`. The setlist is inside the link itself, so no account is needed. Whoever opens it can play it, or **Save to my setlists** to get their own copy to change.
 - **Zoom** buttons on each lyrics page to make the text bigger or smaller (80%–200%). The chosen size is remembered for every song.
+- Favourites, recently viewed, setlists and all settings are saved on the device itself. There are no accounts, so they don't move between your phone and laptop (share a setlist's link to move it).
 - **Works offline.** After one visit with internet, every song page is saved on the device, so lyrics open even without a connection.
 - Light and dark mode, following the device setting.
 
@@ -55,11 +62,23 @@ src/
   app/layout.tsx                shared header, footer, fonts and app icons
   app/page.tsx                  home page
   app/lyrics/[slug]/page.tsx    one lyrics page per song
+  app/setlists/page.tsx         your setlists
+  app/setlist/page.tsx          one setlist (which one comes from the address)
   app/sw.js/route.ts            builds /sw.js with the list of pages to save offline
-  components/SongBrowser.tsx    search box, language chips and song cards
+  components/SongBrowser.tsx    search box, language chips, favourites, recently viewed and song cards
+  components/FavouriteButton.tsx  the ★ button
   components/LyricsZoom.tsx     the zoom buttons on lyrics pages
+  components/AutoScroll.tsx     auto-scroll and keep-screen-on bar
+  components/TrackRecent.tsx    adds the open song to "Recently viewed"
+  components/SetlistLibrary.tsx the list of your setlists, and creating one
+  components/SetlistView.tsx    one setlist: play, share, save, reorder, add songs
+  components/SetlistNav.tsx     "Song 3 of 8" bar and swiping on lyrics pages opened from a setlist
+  components/AddToSetlist.tsx   the "Add to setlist" button and pop-up on lyrics pages
   components/ServiceWorker.tsx  turns on offline support
-  lib/                          small helpers for search and text size
+  lib/search.ts                 search, including loose spelling
+  lib/song-lists.ts             favourites and recently viewed
+  lib/setlists.ts               saving setlists, and setlist links
+  lib/storage.ts                saving settings on the device
   service-worker.js             the offline logic (saves pages, serves them offline)
   styles/global.css             all styles
 scripts/

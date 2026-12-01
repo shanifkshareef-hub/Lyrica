@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 // taken from songs.ts — new songs are included on the next build.
 export function GET() {
   const worker = readFileSync(join(process.cwd(), 'src/service-worker.js'), 'utf8');
-  const pages = ['/', ...songs.map((song) => `/lyrics/${song.slug}`)];
+  const pages = ['/', '/setlists', '/setlist', ...songs.map((song) => `/lyrics/${song.slug}`)];
   // A new version on every build makes browsers install the new worker and re-save every page.
   const version = Date.now().toString(36);
   const header = `const VERSION = ${JSON.stringify(version)};\nconst PAGES = ${JSON.stringify(pages)};\n\n`;

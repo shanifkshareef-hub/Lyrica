@@ -62,6 +62,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <img src="/favicon.svg" alt="" width={28} height={28} />
               Lyrica
             </Link>
+            <nav className="site-nav" aria-label="Main">
+              <Link href="/setlists">Setlists</Link>
+            </nav>
           </div>
         </header>
         <main className="container">{children}</main>
