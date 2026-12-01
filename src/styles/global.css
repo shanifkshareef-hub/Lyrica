@@ -45,8 +45,9 @@ body {
   flex-direction: column;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Noto Sans', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Devanagari',
-    system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* The --font-* variables are set by next/font in src/app/layout.tsx. */
+  font-family: var(--font-noto-sans), var(--font-noto-malayalam), var(--font-noto-tamil),
+    var(--font-noto-devanagari), system-ui, -apple-system, 'Segoe UI', sans-serif;
   line-height: 1.6;
 }
 
