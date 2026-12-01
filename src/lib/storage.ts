@@ -35,3 +35,13 @@ export function writeStored(key: string, value: string | null) {
 export function useStored(key: string): string | null {
   return useSyncExternalStore(subscribe, () => readStored(key), () => null);
 }
+
+const noSubscription = () => () => {};
+
+/**
+ * False while the page is built and while it loads; true once it runs in the
+ * browser and saved values are known. Use it to avoid flashing "nothing saved yet".
+ */
+export function useIsClient(): boolean {
+  return useSyncExternalStore(noSubscription, () => true, () => false);
+}

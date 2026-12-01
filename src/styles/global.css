@@ -8,6 +8,8 @@
   --accent-soft: #f1eafe;
   --accent-text: #ffffff;
   --star: #e8a20c;
+  --danger: #c2272d;
+  --danger-soft: #fdecec;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(20 10 50 / 0.05), 0 4px 16px rgb(20 10 50 / 0.06);
   color-scheme: light dark;
@@ -24,6 +26,8 @@
     --accent-soft: #2a2140;
     --accent-text: #160f26;
     --star: #fbbf24;
+    --danger: #f87171;
+    --danger-soft: #3a1a20;
     --shadow: none;
   }
 }
@@ -82,7 +86,27 @@ main.container {
 .site-header .container {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: 60px;
+}
+
+.site-nav a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.site-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .brand {
@@ -585,4 +609,495 @@ main.container {
   .player-screen-label {
     display: none;
   }
+}
+
+/* Buttons and text boxes used on the setlist pages */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.button:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button-primary,
+.button-primary:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.button-primary:disabled {
+  color: var(--accent-text);
+}
+
+.button-danger {
+  color: var(--danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.text-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font: inherit;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.icon-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.icon-button svg,
+.setlist-item svg,
+.setlist-step svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button-large {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.icon-button.is-active {
+  color: var(--accent);
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* Lyrics page: setlist and favourite buttons next to the title */
+.lyrics-title-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* Setlists page */
+.new-setlist {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.setlist-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.setlist-item:hover {
+  border-color: var(--accent);
+}
+
+.setlist-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.setlist-item svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.setlist-item-text {
+  min-width: 0;
+}
+
+.setlist-item-name {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.setlist-item-songs {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* One setlist */
+.setlist-header h1,
+.setlist-name-input {
+  margin: 0 0 4px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.setlist-name-input {
+  display: block;
+  width: calc(100% + 12px);
+  margin-left: -10px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.setlist-name-input:hover {
+  border-color: var(--border);
+}
+
+.setlist-name-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.setlist-meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.setlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+
+.setlist-note {
+  margin: -12px 0 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.setlist-songs {
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.setlist-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 14px;
+}
+
+.setlist-song + .setlist-song {
+  border-top: 1px solid var(--border);
+}
+
+.setlist-song-number {
+  flex-shrink: 0;
+  width: 1.6em;
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.setlist-song-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.setlist-song-link:hover .setlist-song-title {
+  color: var(--accent);
+}
+
+.setlist-song-title {
+  font-weight: 600;
+}
+
+.setlist-song-language {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.setlist-song-tools {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.setlist-add h2 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.add-results {
+  max-height: 440px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.add-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+}
+
+.add-result + .add-result {
+  border-top: 1px solid var(--border);
+}
+
+.add-result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.add-result .button {
+  height: 34px;
+  padding: 0 12px;
+  box-shadow: none;
+}
+
+/* Lyrics page opened from a setlist: position, next song, and previous/next buttons */
+.setlist-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+
+.setlist-step {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--accent);
+}
+
+span.setlist-step {
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  opacity: 0.35;
+}
+
+a.setlist-step:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.setlist-info {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.setlist-name {
+  display: block;
+  overflow: hidden;
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.setlist-name:hover {
+  text-decoration: underline;
+}
+
+.setlist-position {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The "Add to setlist" pop-up, in the middle of the screen */
+.sheet {
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 64px));
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.3);
+  color: var(--text);
+}
+
+.sheet::backdrop {
+  background: rgb(10 5 25 / 0.45);
+}
+
+.sheet h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.sheet-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sheet-option:hover {
+  background: var(--accent-soft);
+}
+
+.sheet-option input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.sheet-option-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.sheet-option-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.sheet-empty {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.sheet-new {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
 }

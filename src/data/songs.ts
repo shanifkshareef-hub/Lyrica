@@ -4842,3 +4842,13 @@ export function groupByLanguage(list: Song[] = songs): LanguageGroup[] {
 export function languageId(language: string): string {
   return language.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
+
+/** A song without its lyrics, for pages that only list songs. */
+export type SongSummary = Pick<Song, 'slug' | 'title' | 'language'>;
+
+/** Every song's slug, title and language, sorted by title. */
+export function songSummaries(): SongSummary[] {
+  return songs
+    .map(({ slug, title, language }) => ({ slug, title, language }))
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
