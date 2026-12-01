@@ -2209,28 +2209,35 @@ Kinaavu Pole.....`,
     slug: 'muttathethum-thennale',
     title: 'Muttathethum Thennale',
     language: 'Malayalam',
-    lyrics: `മുറ്റത്തെത്തും തെന്നലേ മൊട്ടിട്ടെന്നോ ചെമ്പകം
-അവളെൻ കളിത്തോഴി അഴകാം കളിത്തോ‍ഴീ
-തൊട്ടാല്‍പ്പൂക്കും ചില്ലമേൽ പൊന്നായ് മിന്നും പൂവുകൾ
-അവളെൻ പ്രിയതോഴീ (മുറ്റത്തെത്തും...)
+    lyrics: `Varaveena…mridu paani,….
+Vanaruhalo..chanu raani..
+Suruchirabham..bhara veni…
+Suranudha kalyaani…
 
-കാർത്തികയിൽ നെയ്ത്തിരിയായ് പൂത്തു നിൽക്കും കൽ വിളക്കേ
-നിന്നേ തൊഴുതു നിന്നൂ നെഞ്ചിൽ കിളി പിടഞ്ഞൂ
-കണ്ണിറുക്കിയ താരകൾ ചൊല്ലണ്
-പൊന്നിനൊത്തൊരു പെണ്ണാണ്
-കൊന്നമലരാൽ കോടിയുടുത്തൊരു
-മേടനിലാവാണ്
-താമരപ്പൂവിന്റെയിതളാണ്
-ഇവളെൻ കളിത്തോഴീ അഴകാം കളിത്തോഴീ (മുറ്റത്തെത്തും...)
+Muttathethum thennale…mottittenno chembakam..
+Avalen kalitozhi…oooo….azhakam kali tozhi…(2)
+Thottal pookum chilla mel…ponnay minnum poovukal…
+Kattin priya thozhi..oooo….kulirin priya thozhi…
+Aaaaaaa….avalen kalithozhi…
+(muttathethum…)
 
-വെണ്മുകിലിൻ താഴ്വരയിൽ വെണ്ണിലവേ നീ മറഞ്ഞു
-എന്നും കാത്തിരുന്നു നിന്നെയോർത്തിരുന്നു
-പാതി ചാരിയ വാതില്‍പ്പഴുതിലെ
-രാവിളക്കിന്നൊളിയല്ലേ
-മഞ്ഞുകൂടിന്നുള്ളിലൊളിച്ചൊരു
-മാമ്പൂ മലരല്ലേ
-പാട്ടിനു തംബുരു ശ്രുതിയല്ലേ
-ഇവളെൻ കളിത്തോഴീ അഴകാം കളിത്തോഴീ (മുറ്റത്തെത്തും...)`,
+Kaarthikayil….neythiriyay…poothu nilkum…kalvilakke..
+Nine thozhutu ninnuuuuu….nenjil…kili pidanju…
+Kannirukkiya taarakal chollanu…
+Ponninothoru pennanu…
+Konna malaral kodi uduthoru….
+Meda nilaavanu…
+Taamarapoovinte italanu…
+Ivalen kali thozhi…Ooo….azhakam kalitozhi…ooo…(muttathethum..)
+
+Ven mukilin…taazhvarayil….vennilave…nee maranju….
+Ennum kaathirunnu….ooo….ninne orthirunnu…
+Paathi chariya vaathil pazhutile..
+Raavilakkin oliyalle…
+Manju koodin ullil olichoru…
+Mambo malaralle…(2)
+Pattinu thamburu shrutiyalle…
+Ivalen kali thozhi…Ooo….azhakam kalitozhi…ooo…(muttathethum..)`,
   },
   {
     slug: 'nenjukkul-peidhidum',
@@ -3301,6 +3308,83 @@ Maaya Thirudan Kaama Kalaignyan
 Kanna Kanna Kanna Kanna
 Maaya Thirudan Kanna Kanna
 Kaama Kalaignyan Kanna Kanna`,
+  },
+  {
+    slug: 'valaiyosai',
+    title: 'Valaiyosai',
+    language: 'Tamil',
+    lyrics: `Valaiyosai kala kala kalavena
+kavidhaigal padikkudhu Kulukulu thendral
+kaa..trum vee..sudhu..
+🅕 Silane..ram silusilu silu ena
+Siruviral padapada thudikkudhu enghum
+Dhe..gham koosudhu..
+🅜 Chinna penn pennalla
+vanna poondhottam
+🅕 Kottattum maelam dhaan
+Andru kaadhal the..rottam
+🅜 Valaiyosai kala kala kalavena
+kavidhaigal padikkudhu kulukulu thendral
+Kaatrum vee..sudhu..
+🅕 Silane..ram silusilu silu ena
+Siruviral padapada thudikkudhu enghum
+Dhe..gham koosudhu
+
+🅜 Oru kaadhal kadidham vizhi podum
+Unnai kaanum sabalam vara koodum
+🅕 Nee paarkum paarvaigal poovaagum..
+Nejukkul thaikkindra mullaagum..
+🅜 Kannae en kanpatta kaa..yam
+Kaivaikka thaanaaga aa..rum
+🅕 Munnaalum pinnaalum thallaadum..
+Semme..ni en me..ni
+Un tho..lil aadum naal
+🅜 Valaiyosai kalakala kalavena
+Kavidhaigal padikkudhu kulukulu thendral
+kaa..trum vee..sudhu..
+🅕 Silane..ram silusilu silu ena
+Siruviral padapada thudikkudhu enghum
+Dhe..gham koo..sudhu
+🅜 Chinna penn pennalla
+vanna poondhottam
+🅕 Kottattum melam dhaan
+Andru kaadhal the..rottam
+🅜 Valaiyosai kalakala kalavena
+kavidhaigal padikkudhu kulukulu thendral
+Kaa..trum veesudhu..
+
+🅕 Laala laala laalaa laalaa...
+🅜 Hmmm…
+🅕 Laala laala laalaa..laalaa
+🅜 Heyyy…
+🅜🅕 Lalala laala laala laala
+Lalala laala laala laaa..
+
+🅕 Unnai kaanaadhurughum nodi neram
+Pala maadham varudam.. ena maarum
+🅜 Neengaadha reengaaram naan dhaanae..
+Nenjodu nenjaaga nindrenae..
+🅕 Raagangal thaalangal noo..ru
+Raaja un persollum paa..ru
+🅜 Sindhaamal nindraadum sendhenae
+Sangeedham undaagum
+Nee pesum pechil thaan
+Valaiyosai kalakala kalavena
+kavidhaigal padikkudhu kulukulu thendral
+Kaa..trum vee..sudhu..
+🅕 Silane..ram silusilu silu ena
+Siruviral padapada thudikkudhu enghum
+Dhe..gham koo..sudhu
+🅜 Chinna pen pennalla
+vanna poondhottam
+🅕 Kottattum maelam dhaan
+Andru kaadhal the..rottam
+🅜 Valaiyosai kalakala kalavena
+kavidhaigal padikkudhu kulukulu thendral
+Kaa..trum vee..sudhu..
+🅕 Silane..ram silusilu silu ena
+Siruviral padapada thudikkudhu enghum
+Dhe..gham koosudhu…`,
   },
   {
     slug: 're-kabira',
