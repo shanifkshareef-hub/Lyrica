@@ -1,6 +1,6 @@
-// Keeps Lyrica working offline. Served as /sw.js by src/pages/sw.js.ts, which
-// defines VERSION (changes on every build) and PAGES (every page on the site)
-// above this code.
+// Keeps Lyrica working offline. Served as /sw.js by src/app/sw.js/route.ts,
+// which defines VERSION (changes on every build) and PAGES (every page on the
+// site) above this code.
 
 const CACHE = `lyrica-${VERSION}`;
 
@@ -27,8 +27,8 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, url));
-  } else if (url.origin === location.origin || url.hostname.startsWith('fonts.g')) {
-    // Styles, scripts, icons and Google Fonts.
+  } else if (url.origin === location.origin) {
+    // Styles, scripts, fonts, icons, and the page data Next.js loads when moving between pages.
     event.respondWith(cacheFirst(event));
   }
 });
@@ -40,7 +40,7 @@ async function precache() {
     PAGES.map(async (path) => {
       const response = await fetch(path, { cache: 'no-cache' });
       if (!response.ok) throw new Error(`Could not save ${path} (${response.status})`);
-      // Root-relative links with a file extension: /favicon.svg, /_astro/*.css, ...
+      // Root-relative links with a file extension: /favicon.svg, /_next/static/chunks/*.js, ...
       const html = await response.clone().text();
       for (const [, file] of html.matchAll(/(?:src|href)="(\/[^"?#]*\.\w+)"/g)) files.add(file);
       await cache.put(path, await withoutRedirect(response));

@@ -1,24 +1,24 @@
 # Lyrica
 
-A small website for song lyrics, grouped by language (Hindi, Malayalam, Tamil). Built with [Astro](https://astro.build) as a fully static site.
+A small website for song lyrics, grouped by language (Hindi, Malayalam, Tamil). Built with [Next.js](https://nextjs.org) and React, exported as a fully static site.
 
 ## Features
 
 - **Songs grouped by language**, sorted A–Z within each group, with chips to jump to a language.
-- **Search** by title or by any words in the lyrics.
+- **Search** by title or by any words in the lyrics. The search is kept in the address (`/?q=…`), so pressing Back from a song brings it back.
 - **Zoom** buttons on each lyrics page to make the text bigger or smaller (80%–200%). The chosen size is remembered for every song.
 - **Works offline.** After one visit with internet, every song page is saved on the device, so lyrics open even without a connection.
 - Light and dark mode, following the device setting.
 
 ## Running it locally
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 20.9 or newer.
 
 ```sh
 npm install
-npm run dev       # start a dev server at http://localhost:4321
-npm run build     # build the site into dist/
-npm run preview   # serve the built site to check it before deploying
+npm run dev       # start a dev server at http://localhost:3000
+npm run build     # build the site into out/
+npm run preview   # serve the built site at http://localhost:3000 to check it before deploying
 ```
 
 Offline support is turned off in `npm run dev` so cached pages never hide your edits. Use `npm run build` and then `npm run preview` to try it.
@@ -51,17 +51,29 @@ Where a song sits in the file doesn't matter: the home page sorts songs by title
 
 ```
 src/
-  data/songs.ts            all songs, plus helpers to group them by language
-  pages/index.astro        home page: song list, language chips and search
-  pages/lyrics/[slug].astro  one lyrics page per song, with the zoom buttons
-  pages/sw.js.ts           builds /sw.js with the list of pages to save offline
-  service-worker.js        the offline logic (saves pages, serves them offline)
-  layouts/Layout.astro     shared header, footer and service worker setup
-  styles/global.css        all styles
+  data/songs.ts                 all songs, plus helpers to group them by language
+  app/layout.tsx                shared header, footer, fonts and app icons
+  app/page.tsx                  home page
+  app/lyrics/[slug]/page.tsx    one lyrics page per song
+  app/sw.js/route.ts            builds /sw.js with the list of pages to save offline
+  components/SongBrowser.tsx    search box, language chips and song cards
+  components/LyricsZoom.tsx     the zoom buttons on lyrics pages
+  components/ServiceWorker.tsx  turns on offline support
+  lib/                          small helpers for search and text size
+  service-worker.js             the offline logic (saves pages, serves them offline)
+  styles/global.css             all styles
+scripts/
+  fix-windows-export.mjs        runs after each build to fix a Next.js bug on Windows
 public/
-  favicon.svg
+  favicon.svg, icons and manifest.webmanifest (for installing as an app)
 ```
+
+Files starting with `'use client'` (the ones in `components/`) run in the browser. Everything else runs only during the build.
 
 ## Deploying
 
-`npm run build` produces a plain static site in `dist/` that can be hosted anywhere, such as Netlify, Vercel, Cloudflare Pages or GitHub Pages. The site must be served over `https://` for offline support to work.
+`npm run build` produces a plain static site in `out/` that can be hosted anywhere, such as Vercel, Netlify, Cloudflare Pages or GitHub Pages. The site must be served over `https://` for offline support to work.
+
+On Vercel, [`vercel.json`](vercel.json) tells Vercel the project is Next.js. This matters because the project was first set up as an Astro site, and Vercel would otherwise keep looking for the built site in `dist/`.
+
+When building on Windows, Next.js saves some page files under the wrong names. `npm run build` fixes them automatically right after (see `scripts/fix-windows-export.mjs`), so always build with `npm run build` rather than `npx next build`.

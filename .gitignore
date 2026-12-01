@@ -1,5 +1,9 @@
-dist/
-.astro/
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
 node_modules/
 npm-debug.log*
 .env
