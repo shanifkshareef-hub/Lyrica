@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import AutoScroll from '../../../components/AutoScroll';
+import FavouriteButton from '../../../components/FavouriteButton';
 import LyricsZoom from '../../../components/LyricsZoom';
+import TrackRecent from '../../../components/TrackRecent';
 import { languageId, songs } from '../../../data/songs';
 
 interface Props {
@@ -31,13 +34,17 @@ export default async function LyricsPage({ params }: Props) {
 
   return (
     <>
+      <TrackRecent slug={song.slug} />
       <Link className="back" href="/">
         ← Back to songs
       </Link>
 
       <article>
         <header className="lyrics-header">
-          <h1>{song.title}</h1>
+          <div className="lyrics-title">
+            <h1>{song.title}</h1>
+            <FavouriteButton slug={song.slug} title={song.title} large />
+          </div>
           <div className="lyrics-toolbar">
             <div className="badges">
               <Link className="badge" href={`/#${languageId(song.language)}`}>
@@ -49,6 +56,8 @@ export default async function LyricsPage({ params }: Props) {
         </header>
 
         <div className="lyrics">{song.lyrics}</div>
+
+        <AutoScroll />
       </article>
     </>
   );

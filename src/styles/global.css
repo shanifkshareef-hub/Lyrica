@@ -7,6 +7,7 @@
   --accent: #7c3aed;
   --accent-soft: #f1eafe;
   --accent-text: #ffffff;
+  --star: #e8a20c;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(20 10 50 / 0.05), 0 4px 16px rgb(20 10 50 / 0.06);
   color-scheme: light dark;
@@ -22,6 +23,7 @@
     --accent: #a78bfa;
     --accent-soft: #2a2140;
     --accent-text: #160f26;
+    --star: #fbbf24;
     --shadow: none;
   }
 }
@@ -192,8 +194,8 @@ main.container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px 18px;
+  gap: 6px;
+  padding: 16px 12px 16px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -206,9 +208,117 @@ main.container {
   transform: translateY(-1px);
 }
 
+.card-text {
+  flex: 1;
+  min-width: 0;
+}
+
 .card h3 {
   margin: 0;
   font-size: 1.1rem;
+}
+
+.card-language {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Favourite star, on song cards and next to the title on lyrics pages */
+.fav-button {
+  /* Above the card's stretched link, so tapping the star doesn't open the song. */
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.fav-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.fav-button[aria-pressed='true'] {
+  color: var(--star);
+}
+
+.fav-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.fav-button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+.fav-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.fav-button-large {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Recently viewed: one row that scrolls sideways */
+.recent-list {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 2px 2px 10px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.recent-item {
+  display: flex;
+  flex-direction: column;
+  width: 170px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.recent-item:hover {
+  border-color: var(--accent);
+}
+
+.recent-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.recent-title {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.recent-language {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .view-link {
@@ -255,6 +365,13 @@ main.container {
   margin-bottom: 20px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.lyrics-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .lyrics-header h1 {
@@ -362,5 +479,110 @@ main.container {
   .lyrics {
     padding: 20px;
     font-size: calc(1.05rem * var(--lyrics-scale, 1));
+  }
+}
+
+/* Auto-scroll bar: stays at the bottom of the screen while the lyrics are in view */
+.player-dock {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  pointer-events: none;
+}
+
+.player {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 6px 24px rgb(20 10 50 / 0.16);
+  pointer-events: auto;
+}
+
+.player button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.player button:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.player button[aria-pressed='true'],
+.player button[aria-pressed='true']:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.player button:disabled {
+  color: var(--muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.player button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.player .player-step {
+  padding: 0;
+}
+
+.player svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player-play[aria-pressed='false'] svg {
+  fill: currentColor;
+}
+
+.player-speed {
+  min-width: 26px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.player-divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+/* Narrow phones: drop words that the icons already say. */
+@media (max-width: 400px) {
+  .player-speed-word,
+  .player-screen-label {
+    display: none;
   }
 }
