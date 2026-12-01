@@ -1,6 +1,6 @@
 'use client';
 
-import { toggleFavourite, useFavourites } from '../lib/song-lists';
+import { toggleFavourite, useFavourites } from '../lib/favourites';
 
 /** Star button that adds a song to (or removes it from) the favourites on this device. */
 export default function FavouriteButton({ slug, title, large = false }: { slug: string; title: string; large?: boolean }) {

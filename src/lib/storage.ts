@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-// Settings and lists saved on this device (favourites, recently viewed, ...).
+// Settings and lists saved on this device (favourites, setlists, ...).
 // Components that use them re-render whenever they change, in this tab or another.
 
 const listeners = new Set<() => void>();

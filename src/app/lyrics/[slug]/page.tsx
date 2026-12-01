@@ -7,7 +7,6 @@ import AutoScroll from '../../../components/AutoScroll';
 import FavouriteButton from '../../../components/FavouriteButton';
 import LyricsZoom from '../../../components/LyricsZoom';
 import SetlistNav from '../../../components/SetlistNav';
-import TrackRecent from '../../../components/TrackRecent';
 import { languageId, songs } from '../../../data/songs';
 
 interface Props {
@@ -39,7 +38,6 @@ export default async function LyricsPage({ params }: Props) {
 
   return (
     <>
-      <TrackRecent slug={song.slug} />
       <Link className="back" href="/">
         ← Back to songs
       </Link>

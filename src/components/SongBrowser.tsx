@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { useFavourites } from '../lib/favourites';
 import { matcher } from '../lib/search';
-import { useFavourites, useRecent } from '../lib/song-lists';
 import FavouriteButton from './FavouriteButton';
 
 export interface BrowserSong {
@@ -47,11 +47,10 @@ function SongCard({ song, showLanguage = false }: { song: BrowserSong; showLangu
   );
 }
 
-/** Search box, language chips, favourites, recently viewed and the song cards. */
+/** Search box, language chips, favourites and the song cards. */
 export default function SongBrowser({ groups }: { groups: BrowserGroup[] }) {
   const [query, setQuery] = useState('');
   const favouriteSlugs = useFavourites();
-  const recentSlugs = useRecent();
 
   // The search is kept in the address (/?q=mazha), so pressing Back from a song brings it back.
   useEffect(() => {
@@ -68,9 +67,9 @@ export default function SongBrowser({ groups }: { groups: BrowserGroup[] }) {
   }
 
   const bySlug = useMemo(() => new Map(groups.flatMap((g) => g.songs).map((song) => [song.slug, song])), [groups]);
-  const toSongs = (slugs: string[]) => slugs.flatMap((slug) => bySlug.get(slug) ?? []);
-  const favourites = toSongs(favouriteSlugs).sort((a, b) => a.title.localeCompare(b.title));
-  const recent = toSongs(recentSlugs);
+  const favourites = favouriteSlugs
+    .flatMap((slug) => bySlug.get(slug) ?? [])
+    .sort((a, b) => a.title.localeCompare(b.title));
 
   const searching = query.trim() !== '';
   const matches = matcher(query);
@@ -106,22 +105,6 @@ export default function SongBrowser({ groups }: { groups: BrowserGroup[] }) {
           </a>
         ))}
       </nav>
-
-      {!searching && recent.length > 0 && (
-        <section className="language-section recent" aria-labelledby="recent-heading">
-          <h2 id="recent-heading">Recently viewed</h2>
-          <ul className="recent-list">
-            {recent.map((song) => (
-              <li key={song.slug}>
-                <Link className="recent-item" href={`/lyrics/${song.slug}`}>
-                  <span className="recent-title">{song.title}</span>
-                  <span className="recent-language">{song.language}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       {!searching && favourites.length > 0 && (
         <section className="language-section" id="favourites">
