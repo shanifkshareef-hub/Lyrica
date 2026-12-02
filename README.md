@@ -12,6 +12,9 @@ A small website for song lyrics, grouped by language (Hindi, Malayalam, Tamil). 
 - **Setlists:** songs in order for an event, under **Setlists** in the header. Create one, add songs (from the setlist page, or with the list button next to ★ on any lyrics page), reorder them, then press **Start**. Each song shows "Song 3 of 8 · Next: …"; swipe left/right, use the ‹ › buttons, or press ←/→ (page-turner pedals work too) to move between songs.
 - **Sharing a setlist:** **Copy link** or **Share…** gives a link like `/setlist?name=Onam%202026&songs=lailakame,ore-nila`. The setlist is inside the link itself, so no account is needed. Whoever opens it can play it, or **Save to my setlists** to get their own copy to change.
 - **Zoom** buttons on each lyrics page to make the text bigger or smaller (80%–200%). The chosen size is remembered for every song.
+- **Pads:** ambient pads to play under songs, under **Pads** in the header. 12 keys, 6 sounds (Warm, Shimmer, Strings, Air, Drone, Glass), crossfading between keys, chord shapes (root + 5th, major, minor, root), octave, brightness, space (reverb) and volume. **Song keys** saves each song's key and sound to jump to during a service. Sounds are made in the browser (Web Audio), so they also work offline.
+- **Floating pad button** on every other page: the pad keeps playing while you open lyrics, and the button in the corner plays or fades it out, changes key or sound, and sets the volume.
+- **Keyboard shortcuts:** on lyrics pages opened from a setlist, ← → move between songs. On the Pads page only: <kbd>A W S E D F T G Y H U J</kbd> play C to B, <kbd>1</kbd>–<kbd>6</kbd> pick a sound, <kbd>Space</kbd> fades out, and ← → step through song keys. Pad shortcuts never work on other pages, so Space and the arrow keys still scroll lyrics there.
 - Favourites, setlists and all settings are saved on the device itself. There are no accounts, so they don't move between your phone and laptop (share a setlist's link to move it).
 - **Works offline.** After one visit with internet, every song page is saved on the device, so lyrics open even without a connection.
 - Light and dark mode, following the device setting.
@@ -63,6 +66,7 @@ src/
   app/lyrics/[slug]/page.tsx    one lyrics page per song
   app/setlists/page.tsx         your setlists
   app/setlist/page.tsx          one setlist (which one comes from the address)
+  app/pads/page.tsx             ambient pads
   app/sw.js/route.ts            builds /sw.js with the list of pages to save offline
   components/SongBrowser.tsx    search box, language chips, favourites and song cards
   components/FavouriteButton.tsx  the ★ button
@@ -72,10 +76,15 @@ src/
   components/SetlistView.tsx    one setlist: play, share, save, reorder, add songs
   components/SetlistNav.tsx     "Song 3 of 8" bar and swiping on lyrics pages opened from a setlist
   components/AddToSetlist.tsx   the "Add to setlist" button and pop-up on lyrics pages
+  components/PadRoom.tsx        the Pads page: keys, sounds, shape, song keys, keyboard shortcuts
+  components/PadButton.tsx      the floating pad button and its panel (every page except /pads)
   components/ServiceWorker.tsx  turns on offline support
   lib/search.ts                 search, including loose spelling
   lib/favourites.ts             favourite songs
   lib/setlists.ts               saving setlists, and setlist links
+  lib/pads/engine.ts            the pad synthesizer: sound presets, voices, reverb, crossfade (no UI)
+  lib/pads/player.ts            the one shared pad player and its saved settings
+  lib/pads/song-keys.ts         saving song keys
   lib/storage.ts                saving settings on the device
   service-worker.js             the offline logic (saves pages, serves them offline)
   styles/global.css             all styles

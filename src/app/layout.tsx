@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Noto_Sans, Noto_Sans_Devanagari, Noto_Sans_Malayalam, Noto_Sans_Tamil } from 'next/font/google';
 import Link from 'next/link';
+import PadButton from '../components/PadButton';
 import ServiceWorker from '../components/ServiceWorker';
 import { applySavedScaleScript } from '../lib/lyrics-scale';
 import '../styles/global.css';
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="site-nav" aria-label="Main">
               <Link href="/setlists">Setlists</Link>
+              <Link href="/pads">Pads</Link>
             </nav>
           </div>
         </header>
@@ -71,6 +73,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <div className="container">© {new Date().getFullYear()} Lyrica</div>
         </footer>
+        {/* In the layout, so the pad keeps playing and stays in reach on every page. */}
+        <PadButton />
         <ServiceWorker />
       </body>
     </html>
