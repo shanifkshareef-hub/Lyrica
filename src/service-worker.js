@@ -3,6 +3,9 @@
 // site) above this code.
 
 const CACHE = `lyrica-${VERSION}`;
+// Recorded pad sounds (public/sounds/), saved the first time they play. Kept between
+// builds and never downloaded again, as they're big: give a changed recording a new name.
+const SOUNDS_CACHE = 'lyrica-sounds';
 
 // Save every page (and the files they use) on the first visit, so songs that
 // were never opened still load without internet.
@@ -15,7 +18,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== SOUNDS_CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -27,6 +30,8 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, url));
+  } else if (url.origin === location.origin && url.pathname.startsWith('/sounds/')) {
+    event.respondWith(savedSound(request));
   } else if (url.origin === location.origin) {
     // Styles, scripts, fonts, icons, and the page data Next.js loads when moving between pages.
     event.respondWith(cacheFirst(event));
@@ -77,6 +82,16 @@ async function cacheFirst(event) {
   if (!saved) return refresh;
   event.waitUntil(refresh.catch(() => {}));
   return saved;
+}
+
+// Recorded sounds: download once, then always answer from the saved copy.
+async function savedSound(request) {
+  const cache = await caches.open(SOUNDS_CACHE);
+  const saved = await cache.match(request);
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) await cache.put(request, response.clone());
+  return response;
 }
 
 // A response that went through a redirect (e.g. /lyrics/x -> /lyrics/x/) can't be

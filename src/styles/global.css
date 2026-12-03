@@ -1209,6 +1209,12 @@ a.setlist-step:focus-visible {
   transition: background 0.2s, border-color 0.2s;
 }
 
+/* A sound on its own in the last row takes the whole row. */
+.pad-sound:last-child:nth-child(3n + 1),
+.pad-panel-sounds button:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
 .pad-sound[aria-pressed='true'],
 .pad-panel-sounds button[aria-pressed='true'] {
   border-color: hsl(var(--sound-hue) 70% 50%);
@@ -1294,6 +1300,17 @@ a.setlist-step:focus-visible {
   background: var(--accent);
   color: var(--accent-text);
   font-weight: 600;
+}
+
+/* Chord shapes, for a recorded sound (it keeps its own chord). */
+.pad-seg button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pad-seg + .pad-note {
+  margin-top: 6px;
+  line-height: 1.4;
 }
 
 .pad-songs {
@@ -1409,6 +1426,15 @@ kbd {
   .pad-sounds {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Two columns here, so it's an odd one out at the end that takes the whole row. */
+  .pad-sound:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .pad-sound:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Floating pad button (every page except /pads) and its panel */
@@ -1486,6 +1512,7 @@ body:has(.player-dock) .pad-fab {
 
 body:has(.player-dock) .pad-panel {
   bottom: 152px;
+  max-height: calc(100dvh - 168px);
 }
 
 .pad-panel-head {

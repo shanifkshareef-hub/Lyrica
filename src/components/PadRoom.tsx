@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { CHORDS, NOTE_NAMES, OCTAVES, SOUNDS } from '../lib/pads/engine';
-import { LIMITS, chordOf, pads, soundOf, usePads } from '../lib/pads/player';
+import { LIMITS, chordChoices, heardChord, pads, playsOwnChord, soundOf, usePads } from '../lib/pads/player';
 import { addSongKey, removeSongKey, useSongKeys } from '../lib/pads/song-keys';
 
 /** Computer keys for C … B, laid out like a piano: white keys on A S D F G H J, black keys above. */
@@ -17,6 +17,9 @@ const isTyping = (target: EventTarget | null) =>
     (target instanceof HTMLInputElement && !['range', 'checkbox', 'radio', 'button', 'submit'].includes(target.type)));
 
 const isSlider = (target: EventTarget | null) => target instanceof HTMLInputElement && target.type === 'range';
+
+/** Number keys 1–9 pick the first nine sounds. */
+const SOUND_KEYS = Math.min(9, SOUNDS.length);
 
 const hueStyle = (name: string, hue: number) => ({ [name]: hue }) as CSSProperties;
 
@@ -103,7 +106,7 @@ function Slider({
   );
 }
 
-/** The full pad instrument: 12 keys, 6 sounds, chord and tone controls, and song keys. */
+/** The full pad instrument: 12 keys, the sounds, chord and tone controls, and song keys. */
 export default function PadRoom({ songTitles }: { songTitles: string[] }) {
   const state = usePads();
   const songs = useSongKeys();
@@ -112,7 +115,12 @@ export default function PadRoom({ songTitles }: { songTitles: string[] }) {
   const [newKey, setNewKey] = useState<number | null>(null);
   const [newSound, setNewSound] = useState<string | null>(null);
   const sound = soundOf(state);
-  const chord = chordOf(state);
+  const ownChord = playsOwnChord(sound);
+  const choices = chordChoices(sound);
+  const heard = heardChord(state);
+
+  // If the chosen sound is a recording, download it now rather than on the first tap.
+  useEffect(() => pads.preload(), []);
 
   function goSong(index: number) {
     const target = songs[index];
@@ -147,7 +155,7 @@ export default function PadRoom({ songTitles }: { songTitles: string[] }) {
       if (index >= 0) {
         e.preventDefault();
         pads.hit(index);
-      } else if (/^[1-6]$/.test(e.key)) {
+      } else if (/^[1-9]$/.test(e.key) && Number(e.key) <= SOUND_KEYS) {
         pads.setSound(SOUNDS[Number(e.key) - 1].id);
       } else if (e.key === ' ') {
         e.preventDefault();
@@ -181,7 +189,8 @@ export default function PadRoom({ songTitles }: { songTitles: string[] }) {
             'Tap a key to start a pad. Tap it again to fade it out.'
           ) : (
             <>
-              Playing <b>{NOTE_NAMES[state.key]}</b> · {sound.name} · {chord.name}
+              Playing <b>{NOTE_NAMES[state.key]}</b> · {sound.name}
+              {heard ? ` · ${heard.name}` : ''}
               {songName}
             </>
           )}
@@ -228,8 +237,8 @@ export default function PadRoom({ songTitles }: { songTitles: string[] }) {
                 className="pad-sound"
                 style={hueStyle('--sound-hue', s.hue)}
                 aria-pressed={s.id === state.sound}
-                aria-keyshortcuts={String(i + 1)}
-                title={`Press ${i + 1}`}
+                aria-keyshortcuts={i < SOUND_KEYS ? String(i + 1) : undefined}
+                title={i < SOUND_KEYS ? `Press ${i + 1}` : undefined}
                 onClick={() => pads.setSound(s.id)}
               >
                 <span className="pad-dot" />
@@ -250,12 +259,24 @@ export default function PadRoom({ songTitles }: { songTitles: string[] }) {
             <div className="pad-field">
               <span className="pad-field-label">Chord</span>
               <div className="pad-seg" role="group" aria-label="Chord">
-                {CHORDS.map((c) => (
-                  <button key={c.id} type="button" aria-pressed={c.id === state.chord} onClick={() => pads.setChord(c.id)}>
+                {/* A recording with no minor version shows every shape, greyed out. */}
+                {(choices.length ? choices : CHORDS).map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={c.id === heard?.id}
+                    disabled={!choices.includes(c)}
+                    onClick={() => pads.setChord(c.id)}
+                  >
                     {c.name}
                   </button>
                 ))}
               </div>
+              {ownChord && (
+                <p className="pad-note">
+                  {sound.name} is a recording, so it plays {choices.length ? 'its own chord, in major or minor' : 'the chord it was recorded with'}.
+                </p>
+              )}
             </div>
             <div className="pad-field">
               <span className="pad-field-label">Octave</span>
@@ -378,7 +399,7 @@ export default function PadRoom({ songTitles }: { songTitles: string[] }) {
           <p className="pad-note pad-shortcuts">
             Keyboard, on this page: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd>{' '}
             <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> play C to B · <kbd>1</kbd>–
-            <kbd>6</kbd> sounds · <kbd>Space</kbd> fade out. The pad keeps playing when you open lyrics; use the
+            <kbd>{SOUND_KEYS}</kbd> sounds · <kbd>Space</kbd> fade out. The pad keeps playing when you open lyrics; use the
             floating button to control it there.
           </p>
         </div>

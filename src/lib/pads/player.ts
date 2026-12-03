@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { CHORDS, OCTAVES, PadEngine, SOUNDS, type ChordShape, type SoundPreset } from './engine';
+import { CHORDS, OCTAVES, PadEngine, SOUNDS, isMinor, preloadSample, type ChordShape, type SoundPreset } from './engine';
 
 // The one pad player for the whole site. The Pads page and the floating button
 // both drive it, and because it lives outside any page, a pad keeps playing while
@@ -99,6 +99,36 @@ function subscribe(listener: () => void) {
 export const soundOf = (s: PadSettings): SoundPreset => SOUNDS.find((x) => x.id === s.sound) ?? SOUNDS[0];
 export const chordOf = (s: PadSettings): ChordShape => CHORDS.find((x) => x.id === s.chord) ?? CHORDS[0];
 
+/** A recorded sound plays the chord it was recorded with, so chord shapes don't apply. */
+export const playsOwnChord = (sound: SoundPreset): boolean => Boolean(sound.sample) && sound.layers.length === 0;
+
+const MAJOR = CHORDS.find((c) => c.id === 'maj')!;
+const MINOR = CHORDS.find((c) => c.id === 'min')!;
+
+/** The chord shapes a sound offers: all of them, or for a recording, Major and Minor if it has a minor version (else none). */
+export function chordChoices(sound: SoundPreset): ChordShape[] {
+  if (!playsOwnChord(sound)) return CHORDS;
+  return sound.sample?.minorUrl ? [MAJOR, MINOR] : [];
+}
+
+/** The chord shape you hear: a recording with a minor version plays Minor for any minor chord, else Major. Null when there's no choice. */
+export function heardChord(s: PadSettings): ChordShape | null {
+  const sound = soundOf(s);
+  const chord = chordOf(s);
+  if (!playsOwnChord(sound)) return chord;
+  if (!sound.sample?.minorUrl) return null;
+  return isMinor(chord.intervals) ? MINOR : MAJOR;
+}
+
+/**
+ * Recorded sounds start downloading when picked, to be ready by the time a key is tapped.
+ * The minor version too, so switching between major and minor is instant, and both work offline.
+ */
+function preload(sound: string) {
+  const sample = SOUNDS.find((s) => s.id === sound)?.sample;
+  for (const url of [sample?.url, sample?.minorUrl]) if (url) void preloadSample(url).catch(() => {});
+}
+
 function start(key: number) {
   const s = current();
   engine ??= new PadEngine({ volume: s.volume, space: s.space });
@@ -138,12 +168,15 @@ export const pads = {
     start(key);
   },
   setSound(sound: string) {
+    preload(sound);
     update({ sound });
     replay();
   },
   setChord(chord: string) {
+    const before = heardChord(current());
     update({ chord });
-    replay();
+    // Only restart the pad if it sounds different (a recording only has major and minor).
+    if (heardChord(current()) !== before) replay();
   },
   setOctave(octave: number) {
     update({ octave });
@@ -164,6 +197,8 @@ export const pads = {
     update({ volume });
     engine?.setVolume(volume);
   },
+  /** Starts downloading the chosen sound if it's a recording. */
+  preload: () => preload(current().sound),
   /** The finished sound, for drawing its waveform. Null until the first pad plays. */
   analyser: () => engine?.analyser ?? null,
 };

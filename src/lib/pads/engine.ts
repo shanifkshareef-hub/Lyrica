@@ -20,6 +20,21 @@ export interface Layer {
   gain: number;
 }
 
+/** A recorded pad, looped and shifted to whichever key is played. */
+export interface Sample {
+  /** Address of an audio file in public/sounds/. MP3 plays in every browser. */
+  url: string;
+  /**
+   * The same pad as a minor chord, in the same key and about as loud. Played for chord shapes
+   * with a minor third; `url` is then taken to be the major chord.
+   */
+  minorUrl?: string;
+  /** The key it was recorded in: 0 = C … 11 = B. */
+  key: number;
+  /** Loudness, to match the other sounds. */
+  gain: number;
+}
+
 export interface SoundPreset {
   id: string;
   name: string;
@@ -39,6 +54,8 @@ export interface SoundPreset {
   tremolo?: number;
   /** Amount of breathy noise. */
   noise?: number;
+  /** A recording to play. It keeps its own chord (or its minor version), so chord shapes only change the `layers`. */
+  sample?: Sample;
   layers: Layer[];
 }
 
@@ -129,6 +146,19 @@ export const SOUNDS: SoundPreset[] = [
       { wave: 'triangle', detune: [0], octave: 0, gain: 0.45 },
     ],
   },
+  {
+    id: 'ambient',
+    name: 'Ambient',
+    description: 'Recorded pad, major or minor',
+    hue: 220,
+    cutoff: 9000,
+    resonance: 0.5,
+    reverb: 0.35,
+    sweepRate: 0.05,
+    // D major 9. The minor file is the same recording with its F♯s and C♯s moved down a semitone (D minor 9).
+    sample: { url: '/sounds/ambient.mp3', minorUrl: '/sounds/ambient-minor.mp3', key: 2, gain: 2.4 },
+    layers: [],
+  },
 ];
 
 export interface ChordShape {
@@ -144,6 +174,9 @@ export const CHORDS: ChordShape[] = [
   { id: 'min', name: 'Minor', intervals: [0, 3, 7, 12] },
   { id: 'root', name: 'Root', intervals: [0, 12] },
 ];
+
+/** A chord with a minor third, which a recording plays with its minor version. */
+export const isMinor = (intervals: number[]): boolean => intervals.includes(3);
 
 export const OCTAVES = [
   { id: -1, name: 'Low' },
@@ -168,6 +201,59 @@ function createNoise(ctx: BaseAudioContext, seconds: number): AudioBuffer {
   const data = buffer.getChannelData(0);
   for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
   return buffer;
+}
+
+/** Seconds of a recording's end that are faded into its start, so it loops without a jump. */
+const LOOP_OVERLAP = 4;
+
+const sampleFiles = new Map<string, Promise<ArrayBuffer>>();
+const sampleLoops = new Map<string, Promise<AudioBuffer>>();
+
+/** Starts downloading a recording, so it's ready by the time a key is tapped. Safe to call often. */
+export function preloadSample(url: string): Promise<ArrayBuffer> {
+  let file = sampleFiles.get(url);
+  if (!file) {
+    file = fetch(url).then((response) => {
+      if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`);
+      return response.arrayBuffer();
+    });
+    file.catch(() => sampleFiles.delete(url)); // try again next time
+    sampleFiles.set(url, file);
+  }
+  return file;
+}
+
+/** A recording, decoded and made into a seamless loop. Worked out once per file. */
+function loadLoop(ctx: BaseAudioContext, url: string): Promise<AudioBuffer> {
+  let loop = sampleLoops.get(url);
+  if (!loop) {
+    loop = preloadSample(url)
+      .then((file) => ctx.decodeAudioData(file.slice(0)))
+      .then((recording) => makeLoop(ctx, recording));
+    loop.then(
+      () => sampleFiles.delete(url), // the loop is kept instead
+      () => sampleLoops.delete(url),
+    );
+    sampleLoops.set(url, loop);
+  }
+  return loop;
+}
+
+/** Fades the last few seconds of a recording into its start, so the end runs straight on into the start. */
+function makeLoop(ctx: BaseAudioContext, recording: AudioBuffer): AudioBuffer {
+  const overlap = Math.min(Math.floor(LOOP_OVERLAP * recording.sampleRate), Math.floor(recording.length / 3));
+  const length = recording.length - overlap;
+  const loop = ctx.createBuffer(recording.numberOfChannels, length, recording.sampleRate);
+  for (let channel = 0; channel < recording.numberOfChannels; channel++) {
+    const from = recording.getChannelData(channel);
+    const to = loop.getChannelData(channel);
+    to.set(from.subarray(0, length));
+    for (let i = 0; i < overlap; i++) {
+      const angle = (Math.PI / 2) * (i / overlap);
+      to[i] = from[i] * Math.sin(angle) + from[length + i] * Math.cos(angle);
+    }
+  }
+  return loop;
 }
 
 /** Where a voice sends its sound. */
@@ -285,6 +371,32 @@ export function makeVoice(ctx: AudioContext, bus: VoiceBus, options: VoiceOption
     sources.push(noise);
   }
 
+  // A recording starts once it has loaded: straight away after the first time.
+  let stopped = false;
+  if (sound.sample) {
+    const { url: majorUrl, minorUrl, key: recordedIn, gain } = sound.sample;
+    const url = minorUrl && isMinor(intervals) ? minorUrl : majorUrl;
+    // Shift it to the key the shorter way (at most 6 semitones, so it sounds natural), then by the octave.
+    const semitones = ((key - recordedIn + 18) % 12) - 6 + 12 * octave;
+    const sampleGain = ctx.createGain();
+    sampleGain.gain.value = gain;
+    sampleGain.connect(filter);
+    loadLoop(ctx, url).then(
+      (loop) => {
+        if (stopped) return;
+        const source = ctx.createBufferSource();
+        source.buffer = loop;
+        source.loop = true;
+        source.playbackRate.value = Math.pow(2, semitones / 12);
+        source.connect(sampleGain);
+        // Start somewhere random, so changing keys doesn't always begin the same way.
+        source.start(ctx.currentTime, Math.random() * loop.duration);
+        sources.push(source);
+      },
+      () => {}, // Offline and never loaded before: this sound stays silent.
+    );
+  }
+
   for (const source of sources) source.start(now);
   // Once stopped, unhook the voice so finished voices don't pile up.
   sweep.onended = () => {
@@ -301,6 +413,7 @@ export function makeVoice(ctx: AudioContext, bus: VoiceBus, options: VoiceOption
       sweepDepth.gain.setTargetAtTime(sound.cutoff * value * 0.22, at, 0.15);
     },
     stop(fadeOut) {
+      stopped = true;
       const at = ctx.currentTime;
       out.gain.cancelScheduledValues(at);
       out.gain.setValueAtTime(out.gain.value, at);
