@@ -4815,6 +4815,45 @@ Sadq Allahu Ali-ul-Azeem
 Sadaqa-Rosooluh-ul-Nabi-ul-Kareem
 SalAllah hu alayhi wasallam`,
   },
+  {
+    slug: 'oru-vaakkum-mindaathe',
+    title: 'Oru Vaakkum Mindaathe',
+    language: 'Malayalam',
+    lyrics: `Oru vaakkum mindaathe
+oru novai maayalle uyiree nee
+mizhirandum thedunnu
+manaminnum thengunnu evide nee
+kanneerin pattaayi iniyennum
+alayum njaan omale
+veyil naalam thalarunnu
+
+dhee vazhi neele ekanaayi
+
+
+mazha virikkunnu melle
+pular paattile eradikal
+ithal virinjum kuliraninjum
+ninvili keettunuraan
+kanavudhikunna nenjil
+niramaarnnidum ormmakalil
+varamozhukkum thiri theliykkum
+nin swara manjarikal
+neerumoru kaattin kaikal
+thazhukunna neram
+dooreyoru megham pol nee
+maranjiduvathenthe
+ninnil nizhalaakan ninnodaliyaan
+ariyaathe ariyaathe
+iniyithuvazhi njaanalayum
+
+
+oru vaakkum mindaathe
+oru novai maayalle uyiree nee
+kanneerin pattaayi iniyennum
+alayum njaan omale
+veyil naalam thalarunnu
+dhee vazhi neele ekanaayi`,
+  },
 ];
 
 export interface LanguageGroup {
