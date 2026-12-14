@@ -4971,6 +4971,302 @@ Mar jaaun ya jee loon zara?
 Khushiyan choom loon ya ro loon zara?
 Mar jaaun ya jee loon zara?`,
   },
+  {
+    slug: 'masakali',
+    title: 'Masakali',
+    language: 'Hindi',
+    lyrics: `Re Re Re Re Re Re,
+Ra Ra Ra Ra Ra Ra
+Hey Hey Hey Hey Heyyy Hey,
+Ho Ho Ho ho hooo ho
+
+
+Aye Masakali Masakali,
+Ud Mataakali Mataakali...
+Aye Masakali Masakali,
+Ud Mataakali Mataakali...
+
+Aye Masakali Masa Masa Kali,
+Ud Mataakali Mataakali
+Masakali Masakali,
+Ud Mataakali Mataakali
+
+Zara Phank Jhatak Gai Dhool Atak
+Aur Lachak Machak Ke Duur Bhatak
+Ud Dagar Dagar Kasbe Kuche
+Nukkad Basti Mein Yeah E Yeah E
+
+Itdi Se Mud Ada Se Ud,
+Kar Le Puri Dil Ki Tamanna,
+Hawa Se Jud Ada Se Ud
+Purr phuur phhurrr ,
+Tu Hai Hera Panna Rey
+
+Masakali Masakali,
+Ud Mataakali Mataakali...
+Masakali Masakali,
+Ud Mataakali Mataakali...
+
+(music)
+
+Ghar Tera Saloni,
+Badal Ki Colony
+Dikhlade Thenga In Sabko Jo Udna Na Jane
+jane
+jane
+jane
+jane
+
+Udiyo Na Dariyo
+Kar Manmani Manmani Manmani
+Badhiyo Naa Mudiyon Kar Nadani
+
+Udiyo Na Dariyo
+Kar Manmani Manmani Manmani
+Badhiyo Naa Mudiyon Kar Nadani
+
+
+Tann Taan Le Muskan Le,
+Keh Sana Nana Na Na Na Hawa
+Bas Than Le Tu Jaan Le,
+Keh Sana nana na na na hawa
+
+hawa
+hawa
+hawa
+hawa
+
+Aye Masakali Masakali,
+Ud Mataakali Mataakali
+Aye Masakali Masa Masa Kali,
+Masakali Masakali,
+
+Ud Matak matak matak matak matak..
+
+Re Re Re Re Re Re,
+Ra Ra Ra Ra Ra Ra
+Hey Hey Hey Hey Heyyy Hey,
+Ho Ho Ho ho hooo ho
+
+Tujhe Kya Gum Tera Ristha,
+Gagan Ki Basuri Se Hai
+Pawan Ki Guftagu Se Hai,
+Suraj Ki Roshani Se Hai
+
+
+Udiyo Na Dariyo
+Kar Manmani Manmani Manmani
+Badhiyo Naa Mudiyon Kar Nadani
+
+Udiyo Na Dariyo
+Kar Manmani Manmani Manmani
+Badhiyo Naa Mudiyon Kar Nadani
+
+Tann Taan Le Muskan Le,
+Keh Sana Nana Na Na Na Hawa
+Bas Than Le Tu Jaan Le,
+Keh Sana sana hawa huh !
+
+
+Masakali Masakali,
+Ud Matak Matak Matakali
+Masakali Masa Masa Masakali,
+Matak Matak matak matak ..
+
+hahahahaha
+
+Re Re Re Re Re Re,
+Ra Ra Ra Ra Ra Ra
+Hey Hey Hey Hey Heyyy Hey,
+Ho Ho Ho ho hooo ho
+
+Re Re Re Re Re Re,
+Ra Ra Ra Ra Ra Ra
+Hey Hey Hey Hey Heyyy Hey,
+Ho Ho Ho ho hooo ho
+
+Heyy...`,
+  },
+  {
+    slug: 'sasural-genda-phool',
+    title: 'Sasural Genda Phool',
+    language: 'Hindi',
+    lyrics: `Hoye
+Hoye
+Hoye
+
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+
+
+Saiyaan Ched Dewe,
+Nanad Chutki Leve
+Sasural Genda Phool
+Saas Gaari Deve,
+Dewar Samjha Leve
+Sasural Genda Phool
+
+Chora Babul Ka Angana
+Bhaave Deraa Piya Ka ho..
+
+Saas Gaari Deve,
+Dewarji Samjha Leve
+Sasural Genda Phool
+
+
+Saiyaan Hai Vypaari,
+Chale Hain Pardes
+Sooratiyaan Niharu,
+Jiyara Bhaari Howe
+Sasural Genda Phool
+
+hmm hmmmmm hmm hmmmmm hmmm
+
+Saas Gaari Deve,
+Dewarji Samjha Leve
+Sasural Genda Phool
+Saiyaan Ched Dewe,(Hoye)
+Nanad Chutki Leve
+Sasural Genda Phool
+
+hmm hmmmmm hmm hmmmmm hmmm
+
+
+Chora Babul Ka Angana
+Bhaave Deraa Piya Ka Ho
+Bushirt Pahine,
+Khayee Ke Bida Paan
+Poore Raipur Se Alag hai
+Saiyaan Ji Ki Shaan
+Sasural Genda Phool
+
+Saiyaan Ched Dewe,
+Nanad Chutki Leve
+Sasural Genda Phool (Hoye Hoye Hoye )
+Saas Gaari Deve,
+Dewarji Samjha Leve
+Sasural Genda Phool (Hoye Hoye Hoye)
+Chora Babul Ka Angana
+Bhaave Deraa Piya Ka Ho....
+
+
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+
+
+Saiyaan Hai Vypaari,
+Chale Hain Pardes
+Sooratiyaan Niharu,
+Jiyara Bhaari Howe
+Sasural Genda Phool
+
+hmm hmmmmm hmm hmmmmm hmmm
+
+Saas Gaari Deve,
+Dewarji Samjha Leve
+Sasural Genda Phool
+Saiyaan Ched Dewe,(Hoye)
+Nanad Chutki Leve
+Sasural Genda Phool
+
+hmm hmmmmm hmm hmmmmm hmmm
+
+
+Chora Babul Ka Angana
+Bhaave Deraa Piya Ka Ho
+Bushirt Pahine,
+Khayee Ke Bida Paan
+Poore Raipur Se Alag hai
+Saiyaan Ji Ki Shaan
+Sasural Genda Phool
+
+Saiyaan Ched Dewe,
+Nanad Chutki Leve
+Sasural Genda Phool (Hoye Hoye Hoye )
+Saas Gaari Deve,
+Dewarji Samjha Leve
+Sasural Genda Phool (Hoye Hoye Hoye)
+Chora Babul Ka Angana
+Bhaave Deraa Piya Ka Ho....
+
+
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye...
+Hoye Hoye Hoye, Hoye Hoye Hoye..`,
+  },
+  {
+    slug: 'iktara',
+    title: 'Iktara',
+    language: 'Hindi',
+    lyrics: `Orey manva tu to bavra hai
+Tu hi jaane tu kya sochta hai
+Tu hi jaane tu kya sochta hai bavre
+Kyun dikhaye sapne tu sote jaagte
+
+
+Jo barse sapne boond boond
+Nainon ko moond moond
+
+(Nainon ko moond moond)
+Jo barse sapne boond boond
+Nainon ko moond moond
+Kaise main chaloon, dekh na sakoon
+Anjaane raastein
+Gunjasa hai koi iktara iktara,
+Gunjasa hai koi iktara
+Gunjasa hai koi iktara iktara,
+Gunjasa hai koi iktara
+Dheeme Bole koi iktara iktara,
+Dheeme Bole koi iktara
+Gunjasa hai koi iktara iktara,
+
+
+Gunjasa hai koi iktara
+
+
+Sun rahi hoon sudh budh khoke
+Koi main kahani
+Poori kahani hai kya
+Kise hai pata
+Main to kisiki hoke
+Yeh bhi na jaani
+Ruth hai ye do pal ki
+Ya rehgi sada
+
+(kise hai pata… kise hai pata)
+
+Jo barse sapne boond boond
+Nainon ko moond moond
+(Nainon ko moond moond)
+Jo barse sapne boond boond
+Nainon ko moond moond
+Kaise main chaloon, dekh na sakoon
+Anjaane raastein
+
+Gunjasa hai koi iktara iktara,
+Gunjasa hai koi iktara
+Gunjasa hai koi iktara iktara,
+Gunjasa hai koi iktara
+Dheeme Bole koi iktara iktara,
+Dheeme Bole koi iktara
+Gunjasa hai koi iktara iktara,
+
+Gunjasa hai koi iktara
+
+
+
+Hmmm Aaa..`,
+  },
 ];
 
 export interface LanguageGroup {
